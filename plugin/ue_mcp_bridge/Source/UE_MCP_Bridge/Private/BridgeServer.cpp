@@ -171,7 +171,7 @@ uint32 FMCPBridgeServer::Run()
 	sockaddr_in ServerAddr;
 	FMemory::Memset(&ServerAddr, 0, sizeof(ServerAddr));
 	ServerAddr.sin_family = AF_INET;
-	ServerAddr.sin_addr.s_addr = INADDR_ANY;
+	ServerAddr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
 	ServerAddr.sin_port = htons(ServerPort);
 
 	if (bind(ServerSocketFD, (sockaddr*)&ServerAddr, sizeof(ServerAddr)) < 0)
