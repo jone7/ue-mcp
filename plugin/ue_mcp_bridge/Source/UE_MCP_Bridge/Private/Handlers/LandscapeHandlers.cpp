@@ -731,9 +731,7 @@ TSharedPtr<FJsonValue> FLandscapeHandlers::AddLandscapeLayerInfo(const TSharedPt
 			return MCPError(TEXT("Failed to create LandscapeLayerInfoObject"));
 		}
 
-PRAGMA_DISABLE_DEPRECATION_WARNINGS
-		LayerInfoObj->LayerName = FName(*LayerName);
-PRAGMA_ENABLE_DEPRECATION_WARNINGS
+		LayerInfoObj->SetLayerName(FName(*LayerName), false);
 
 		// Set optional properties
 		bool bIsWeightBlended = OptionalBool(Params, TEXT("weightBlended"), true);
